@@ -11,18 +11,16 @@
 <meta property="og:type" content="website">
 
 <!-- ─────────────────────────────────────────────────────────────
-     [설정 1] Google Ads 전환 태그 자리
-     구글 애즈에서 발급받은 AW-... ID가 확정되면 아래 주석을 해제하고
-     AW-XXXXXXXXXX 부분을 실제 ID로 바꿔 주세요.
-     ─────────────────────────────────────────────────────────────
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+     [설정 1] Google Ads 전환 태그 (AW-17501237567 · 전환 액션: 리드 양식 제출)
+     전환 라벨 4ZdECLr4stMdEL_inplB / value 1.0 KRW — 아래 CONFIG와 fireConversion()에 연결
+     ───────────────────────────────────────────────────────────── -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17501237567"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'AW-XXXXXXXXXX');
+  gtag('config', 'AW-17501237567');
 </script>
--->
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1447,8 +1445,8 @@ ol,ul{padding:0;list-style:none}
    ═══════════════════════════════════════════════════════════════ */
 const CONFIG = {
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby241rAFLLfqNjDj-EeAWSL2F5D-D25s0VxxiavEsOrfefK9bP1kzpZ-zH_RgkVHZ2XPA/exec",  // 건물의 신 무료특강 DB 웹 앱
-  ADS_CONVERSION_ID: "AW-XXXXXXXXXX",  // 예: "AW-1234567890"
-  ADS_CONVERSION_LABEL: "",            // 예: "AbCdEfGhIj"
+  ADS_CONVERSION_ID: "AW-17501237567",       // Google Ads 태그 ID
+  ADS_CONVERSION_LABEL: "4ZdECLr4stMdEL_inplB", // 전환 액션: 리드 양식 제출
   KAKAO_URL: "https://open.kakao.com/o/gfQoFLMi",
   MARKETING_REQUIRED: true,
   SOURCE: "gunmul-landing"
@@ -1706,7 +1704,11 @@ function fireConversion(){
   if (typeof window.gtag !== "function") return;
   if (!id || id.indexOf("XXXX") !== -1) return;
   const sendTo = CONFIG.ADS_CONVERSION_LABEL ? id + "/" + CONFIG.ADS_CONVERSION_LABEL : id;
-  window.gtag("event", "conversion", { send_to: sendTo });
+  window.gtag("event", "conversion", {
+    send_to: sendTo,
+    value: 1.0,
+    currency: "KRW"
+  });
 }
 
 /* ── 인라인 신청 폼이 화면에 보이면 하단 고정 바 숨김 ── */
