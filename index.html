@@ -311,16 +311,6 @@ ol,ul{padding:0;list-style:none}
   letter-spacing:.02em;
   line-height:1;
 }
-.st-buy{
-  margin-top:22px;
-  font-size:var(--fs-m);
-  font-weight:800;
-  letter-spacing:-.045em;
-  line-height:1.45;
-  color:var(--ink);
-}
-.st-buy .arr{color:var(--blue-bright);padding:0 4px;font-weight:900}
-.st-buy em{font-style:normal;font-weight:900;color:var(--blue-bright)}
 .st-rent{
   display:inline-block;
   margin-top:10px;
@@ -408,24 +398,34 @@ ol,ul{padding:0;list-style:none}
   overflow:hidden;
 }
 .st-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#173b86 0%,#1d4ed8 55%,#0ea5e9 100%)}
-.st-fig{margin-top:20px;padding:16px 14px 18px;border:1px solid #d5e4f7;border-radius:14px;background:#fff}
-/* v13 · 감정가 6억 건물 — 건물 일러스트 타일 */
-.stf-bld-art{flex:none;display:grid;place-items:center;width:88px;height:72px;border:1px solid #cfe0f6;border-radius:12px;background:linear-gradient(180deg,#eef6ff 0%,#dbeafe 100%)}
-.stf-bld-art svg{display:block;width:82px;height:64px}
-/* v14 · 막대 그래프 삭제 → 좌(감정가 6억 건물) → 우(실투금 단 3,600만 원) 가로 비교 카드 */
-.st-fig--cmp{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px}
-.stf-side--l{display:flex;flex-direction:column;align-items:center;gap:8px}
-.stf-side--l .stf-bld-art{width:84px;height:68px}
-.stf-side--l .stf-bld-art svg{width:78px;height:60px}
-.stf-bld-label{display:flex;flex-direction:column;align-items:center;line-height:1.18;text-align:center;word-break:keep-all}
-.stf-lcap{font-size:var(--fs-b2);font-weight:800;letter-spacing:-.01em;color:#475569}
-.stf-lbig{font-size:var(--fs-b);font-weight:800;letter-spacing:-.02em;color:#334155;white-space:nowrap}
-.stf-lbig strong{font-size:var(--fs-m2);font-weight:900;letter-spacing:-.04em;color:var(--blue-bright);white-space:nowrap}
-.stf-arrow{display:grid;place-items:center;line-height:0}
-.stf-arrow svg{display:block;width:24px;height:20px}
-.stf-side--r{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0}
-.stf-rk{font-size:var(--fs-b2);font-weight:800;letter-spacing:-.01em;color:#475569}
-.stf-rv{font-size:clamp(19px,5.5vw,26px);font-weight:900;letter-spacing:-.04em;line-height:1.2;color:var(--blue-bright);white-space:nowrap}
+/* v15 · 사례 01·03·04 3D 일러스트 + 극적 대비 박스 (감정가 ↓ 실투자금·낙찰, 2단 구성) */
+.st-ill{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  margin-top:20px;
+  border-radius:16px;
+  border:1.5px solid #cfe1f8;
+  background:#ecf3fd;
+  box-shadow:0 12px 28px rgba(13,42,110,.14),0 2px 6px rgba(13,42,110,.06);
+}
+.st-cmp{
+  margin-top:16px;
+  padding:15px 14px 17px;
+  border:1px solid #d5e4f7;
+  border-radius:16px;
+  background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);
+  box-shadow:0 10px 24px rgba(29,78,216,.08);
+}
+.stc-top{display:flex;align-items:baseline;justify-content:center;gap:8px;white-space:nowrap}
+.stc-k{font-size:var(--fs-b2);font-weight:800;letter-spacing:-.01em;line-height:1.25;color:#64748b}
+.stc-v{font-size:clamp(21px,5.9vw,28px);font-weight:900;letter-spacing:-.04em;line-height:1.2;color:#334155;white-space:nowrap}
+.stc-arrow{display:grid;place-items:center;margin:7px auto 5px;line-height:0}
+.stc-arrow svg{display:block;width:24px;height:30px}
+.stc-rk{font-size:var(--fs-b2);font-weight:800;letter-spacing:-.01em;line-height:1.25;color:#334155}
+.stc-rv{margin-top:1px;font-size:clamp(26px,9.4vw,44px);font-weight:900;letter-spacing:-.05em;line-height:1.15;color:var(--blue-bright);white-space:nowrap}
 
 /* ══════════ 블록 4 · 초보자가 가장 많이 묻는 질문 (딥 네이비) ══════════ */
 .faq{
@@ -1059,42 +1059,12 @@ ol,ul{padding:0;list-style:none}
         <li class="st-case st-case-01 reveal">
           <div class="st-card">
             <p class="st-who"><span class="st-no">01</span>적금만 해 본<br>부동산 초보 직장인</p>
-            <div class="st-fig st-fig--cmp" role="img" aria-label="감정가 6억 원 건물 → 실투금 단 3,600만 원">
-              <div class="stf-side stf-side--l">
-                <span class="stf-bld-art" aria-hidden="true">
-                  <svg viewBox="4 8 112 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="60" cy="89" rx="52" ry="5" fill="#dbe8fb"/>
-                    <rect x="4" y="86" width="112" height="3.5" rx="1.75" fill="#c3d6f0"/>
-                    <circle cx="13" cy="80" r="8" fill="#a9dfc4"/>
-                    <rect x="11.6" y="83" width="2.8" height="6" rx="1.2" fill="#8a7a5c"/>
-                    <circle cx="107" cy="81" r="7" fill="#a9dfc4"/>
-                    <rect x="105.6" y="84" width="2.8" height="5" rx="1.2" fill="#8a7a5c"/>
-                    <rect x="44" y="10" width="32" height="12" rx="1.5" fill="#a9cdfb"/>
-                    <rect x="49" y="14" width="22" height="4" rx="1.2" fill="#dcebff"/>
-                    <rect x="26" y="22" width="68" height="7" rx="3" fill="#1d4ed8"/>
-                    <rect x="30" y="29" width="60" height="58" rx="3" fill="#f4f9ff" stroke="#1d4ed8" stroke-width="2.2"/>
-                    <rect x="38" y="35" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="54" y="35" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="70" y="35" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="38" y="51" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="54" y="51" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="70" y="51" width="12" height="11" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="38" y="67" width="12" height="10" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="70" y="67" width="12" height="10" rx="1.8" fill="#fff" stroke="#5b9bf0" stroke-width="1.5"/>
-                    <rect x="53" y="74" width="14" height="13" rx="2.4" fill="#1d4ed8"/>
-                    <rect x="57.2" y="78" width="5.6" height="4.4" rx="1" fill="#cfe6ff"/>
-                    <rect x="49" y="68.5" width="22" height="4.4" rx="2.2" fill="#7cd8fb"/>
-                  </svg>
-                </span>
-                <span class="stf-bld-label"><span class="stf-lcap">감정가</span><span class="stf-lbig"><strong>6억</strong> 건물</span></span>
-              </div>
-              <span class="stf-arrow" aria-hidden="true">
-                <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H35" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round"/><path d="M25 4l10 8-10 8" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <div class="stf-side stf-side--r">
-                <span class="stf-rk">실투금</span>
-                <strong class="stf-rv">단 3,600만 원</strong>
-              </div>
+            <img class="st-ill" src="img/case-01-worker.webp" width="1344" height="756" loading="lazy" alt="돼지저금통을 든 초보 직장인이 4층 건물을 소개하는 3D 일러스트">
+            <div class="st-cmp" role="img" aria-label="감정가 6억 원 건물 → 실투자금 단 3,600만 원">
+              <p class="stc-top"><span class="stc-k">감정가</span> <strong class="stc-v">6억 원 건물</strong></p>
+              <span class="stc-arrow" aria-hidden="true"><svg viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V27" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round"/><path d="M4.5 19.5L12 27.5l7.5-8" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="stc-rk">실투자금</p>
+              <p class="stc-rv">단 3,600만 원</p>
             </div>
             <span class="case-down" aria-hidden="true">↓</span>
             <p class="st-rent">월세 <strong>270만 원</strong></p>
@@ -1116,8 +1086,13 @@ ol,ul{padding:0;list-style:none}
 
         <li class="st-case reveal">
           <div class="st-card">
-            <p class="st-who"><span class="st-no">03</span>부산 거주 30대 육아휴직 직장인</p>
-            <p class="st-buy">감정가 9.6억 <span class="arr">→</span> <em>3.1억 낙찰</em></p>
+            <p class="st-who"><span class="st-no">03</span>부산 거주 30대<br>육아휴직 직장인</p>
+            <img class="st-ill" src="img/case-03-parent.webp" width="1344" height="756" loading="lazy" alt="아이를 안은 30대 육아휴직 아빠와 상가주택 두 채 3D 일러스트">
+            <div class="st-cmp" role="img" aria-label="감정가 9.6억 → 3.1억 낙찰">
+              <p class="stc-top"><span class="stc-k">감정가</span> <strong class="stc-v">9.6억</strong></p>
+              <span class="stc-arrow" aria-hidden="true"><svg viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V27" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round"/><path d="M4.5 19.5L12 27.5l7.5-8" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="stc-rv">3.1억 낙찰</p>
+            </div>
             <span class="case-down" aria-hidden="true">↓</span>
             <p class="st-rent"><span class="cap">이자 빼고 순수익</span>월 <strong>700~800만 원</strong></p>
             <p class="st-note">2채 보유</p>
@@ -1126,8 +1101,13 @@ ol,ul{padding:0;list-style:none}
 
         <li class="st-case reveal">
           <div class="st-card">
-            <p class="st-who"><span class="st-no">04</span>아무것도 모르던 완전 초보</p>
-            <p class="st-buy">감정가 9.2억 <span class="arr">→</span> <em>3.8억 낙찰</em></p>
+            <p class="st-who"><span class="st-no">04</span>아무것도 모르던<br>부동산 왕초보</p>
+            <img class="st-ill" src="img/case-04-beginner.webp" width="1344" height="756" loading="lazy" alt="머리를 긁적이며 웃는 부동산 왕초보와 4층 건물 3D 일러스트">
+            <div class="st-cmp" role="img" aria-label="감정가 9.2억 → 3.8억 낙찰">
+              <p class="stc-top"><span class="stc-k">감정가</span> <strong class="stc-v">9.2억</strong></p>
+              <span class="stc-arrow" aria-hidden="true"><svg viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V27" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round"/><path d="M4.5 19.5L12 27.5l7.5-8" stroke="#1d4ed8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="stc-rv">3.8억 낙찰</p>
+            </div>
             <span class="case-down" aria-hidden="true">↓</span>
             <p class="st-rent">월세 <strong>450만 원+</strong></p>
             <p class="st-note">순수익 300만 원+</p>
